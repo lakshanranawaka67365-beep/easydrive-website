@@ -51,9 +51,51 @@ const db = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function login(){
- const email = document.getElementById("email").value;
- const password = document.getElementById("password").value;
+async function updateStatus(id, status) {
+  const { data, error } = await db
+    .from("Bookings")
+    .select("*")
+    .eq("id", id)
+    .single();
+
+  if (error) {
+    alert("Booking error: " + error.message);
+    return;
+  }
+
+  const { error: updateError } = await db
+    .from("Bookings")
+    .update({ Status: status })
+    .eq("id", id);
+
+  if (updateError) {
+    alert("Update failed: " + updateError.message);
+    return;
+  }
+
+  let phone = String(data.customer_phone || "").replace(/\D/g, "");
+
+  if (phone.startsWith("0")) {
+    phone = "94" + phone.substring(1);
+  }
+
+  const message = status === "Confirmed"
+    ? `Dear ${data.customer_name}, your EASY DRIVE booking is CONFIRMED. Thank you!`
+    : `Dear ${data.customer_name}, your EASY DRIVE booking is REJECTED. Please contact us.`;
+
+  if (!phone) {
+    alert("Booking updated, but customer phone is missing.");
+    loadBookings();
+    return;
+  }
+
+  const whatsappURL =
+    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
+
+  loadBookings();
+}
 
  const {data,error} = await db.auth.signInWithPassword({
   email,password
