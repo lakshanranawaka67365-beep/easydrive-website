@@ -43,6 +43,30 @@ button{background:#d4af37;color:#000;font-weight:bold;cursor:pointer}
 </div>
 
 <script>
+
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  const message = document.getElementById("loginMessage");
+  message.textContent = "Logging in...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = error.message;
+    return;
+  }
+
+  document.getElementById("loginBox").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  loadBookings();
+}
+
 const SUPABASE_URL = "https://zbsbyijcdpnmqsgpgalh.supabase.co";
 const SUPABASE_KEY = "sb_publishable_F3tGakG5FwfMAumWaTbOXg_D7C6ARXp";
 
