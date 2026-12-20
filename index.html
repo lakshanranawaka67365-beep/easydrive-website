@@ -103,5 +103,31 @@ nav a{margin:6px;font-size:12px}
 <p>Premium Driver Service | Sri Lanka</p>
 </footer>
 
+<section id="booking" style="padding:30px;text-align:center">
+<h2>BOOK YOUR DRIVER</h2>
+<form onsubmit="sendBooking(event)">
+<input id="name" placeholder="Your Name" required>
+<input id="phone" placeholder="Phone Number" required>
+<input id="pickup" placeholder="Pickup Location" required>
+<input id="destination" placeholder="Destination" required>
+<input id="date" type="date" required>
+<input id="time" type="time" required>
+<button type="submit">SUBMIT BOOKING</button>
+</form>
+</section>
+<script>
+function sendBooking(e){
+e.preventDefault();
+let msg="EASY DRIVE BOOKING\n";
+msg+="Name: "+name.value+"\n";
+msg+="Phone: "+phone.value+"\n";
+msg+="Pickup: "+pickup.value+"\n";
+msg+="Destination: "+destination.value+"\n";
+msg+="Date: "+date.value+"\n";
+msg+="Time: "+time.value;
+window.open("https://wa.me/94771234567?text="+encodeURIComponent(msg));
+}
+</script>
+
 </body>
 </html>
