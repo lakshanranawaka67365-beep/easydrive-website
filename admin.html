@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EASY DRIVE ADMIN</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  padding:20px;
+  background:#080808;
+  color:white;
+  font-family:Arial,sans-serif;
+}
+h1{text-align:center;color:#d9b75b}
+.card{
+  max-width:500px;
+  margin:25px auto;
+  padding:22px;
+  background:#171717;
+  border:1px solid #b99745;
+  border-radius:12px;
+}
+input{
+  width:100%;
+  padding:14px;
+  margin:9px 0;
+  background:#252525;
+  color:white;
+  border:1px solid #777;
+  border-radius:6px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  background:#c9a64b;
+  color:black;
+  font-weight:bold;
+  border:0;
+  border-radius:7px;
+  font-size:16px;
+}
+.note{color:#bbb;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>EASY DRIVE</h1>
+
+<div class="card">
+<h2>ADMIN BOOKING CONFIRMATION</h2>
+
+<input id="name" placeholder="Customer Name">
+<input id="phone" placeholder="Customer WhatsApp Number">
+<input id="pickup" placeholder="Pickup Location">
+<input id="destination" placeholder="Destination">
+<input id="date" type="date">
+<input id="time" type="time">
+
+<button onclick="confirmBooking()">
+CONFIRM BOOKING & SEND WHATSAPP
+</button>
+
+<p class="note">
+Check booking details before sending.
+</p>
+</div>
+
+<script>
+function confirmBooking(){
+
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const pickup=document.getElementById("pickup").value.trim();
+const destination=document.getElementById("destination").value.trim();
+const date=document.getElementById("date").value;
+const time=document.getElementById("time").value;
+
+if(!name || !phone || !pickup || !destination || !date || !time){
+alert("Please fill all booking details.");
+return;
+}
+
+let number=phone.replace(/[\s+\-()]/g,"");
+
+if(number.startsWith("0")){
+number="94"+number.substring(1);
+}
+
+if(!/^94\d{9}$/.test(number)){
+alert("Please enter a valid Sri Lankan WhatsApp number.");
+return;
+}
+
+let msg=
+"🚘 EASY DRIVE - BOOKING CONFIRMED\n\n"+
+"Dear "+name+",\n\n"+
+"Your EASY DRIVE booking has been CONFIRMED!\n\n"+
+"Pickup: "+pickup+"\n"+
+"Destination: "+destination+"\n"+
+"Date: "+date+"\n"+
+"Time: "+time+"\n\n"+
+"Thank you for choosing EASY DRIVE!\n\n"+
+"Your Journey, Our Responsibility.";
+
+window.open(
+"https://wa.me/"+number+"?text="+encodeURIComponent(msg),
+"_blank"
+);
+}
+</script>
+
+</body>
+</html>
