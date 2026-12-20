@@ -107,8 +107,10 @@ async function loadBookings(){
    <p><b>Time:</b> ${safe(b.booking_time)}</p>
    <p><b>Status:</b> ${safe(b.Status)}</p>
    <button class="confirm" onclick="updateStatus(${b.id},'Confirmed')">CONFIRM</button>
-   <button class="reject" onclick="updateStatus(${b.id},'Rejected')">REJECT</button>
-   <button class="whatsapp" onclick="openWhatsApp('${waPhone}')">WHATSAPP CUSTOMER</button>
+<button class="reject" onclick="updateStatus(${b.id},'Rejected')">
+REJECT & SEND MESSAGE
+</button>  
+ CUSTOMER</button>
   `;
   area.appendChild(div);
  });
