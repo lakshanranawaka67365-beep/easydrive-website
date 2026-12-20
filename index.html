@@ -8,203 +8,354 @@
 <title>EASY DRIVE | Premium Driver Service</title>
 
 <style>
-:root{
- --gold:#d6b15c;
- --black:#080808;
- --panel:#151515;
- --muted:#aaa;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--black);color:white;
- font-family:Arial,Helvetica,sans-serif;
-}
-header{
- position:sticky;top:0;z-index:20;
- background:rgba(5,5,5,.97);
- padding:18px 6%;
- display:flex;justify-content:space-between;
- align-items:center;gap:20px;
- border-bottom:1px solid #755a25;
-}
-.logo{
- color:var(--gold);font-size:27px;
- font-weight:900;letter-spacing:3px;
-}
-.logo small{
- display:block;color:#ddd;font-size:9px;
- letter-spacing:4px;margin-top:5px;
-}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{
- color:#ddd;text-decoration:none;
- font-size:12px;letter-spacing:1px;
-}
-nav a:hover{color:var(--gold)}
-
-.hero{
- min-height:650px;display:flex;
- align-items:center;padding:70px 7%;
- background:
- linear-gradient(90deg,#050505 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.15) 100%),
- url('https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=2000&q=90')
- center/cover no-repeat;
-}
-.hero-content{max-width:620px}
-.eyebrow{
- color:var(--gold);letter-spacing:4px;
- font-size:12px;
-}
-.hero h1{
- font-size:clamp(40px,6vw,70px);
- line-height:1.08;margin:22px 0;
-}
-.gold{color:var(--gold)}
-.hero p{
- color:#ddd;line-height:1.9;
- font-size:16px;max-width:530px;
-}
-.btn{
- display:inline-block;background:var(--gold);
- color:#080808;padding:16px 25px;
- margin:12px 8px 0 0;text-decoration:none;
- font-size:12px;font-weight:bold;
- letter-spacing:1px;border-radius:4px;
-}
-.outline{
- background:transparent;color:var(--gold);
- border:1px solid var(--gold);
+:root {
+  --gold:#d6b15c;
+  --black:#080808;
+  --panel:#151515;
+  --muted:#aaa;
 }
 
-section{
- width:100%;max-width:1300px;
- margin:auto;padding:85px 6%;
-}
-.heading{text-align:center;margin-bottom:45px}
-.heading small{
- color:var(--gold);letter-spacing:4px;
- font-size:12px;
-}
-.heading h2{font-size:34px;margin:15px 0}
-.heading p{color:var(--muted);line-height:1.8}
+* { box-sizing:border-box; }
 
-.grid{
- display:grid;
- grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
- gap:22px;
-}
-.card{
- background:var(--panel);
- border:1px solid #514126;
- padding:30px;border-radius:8px;
-}
-.card h3{color:var(--gold);font-size:19px}
-.card p{color:#bbb;line-height:1.8;font-size:14px}
-.price{
- text-align:center;font-size:34px;
- font-weight:bold;color:var(--gold);
-}
-.price-card{text-align:center}
-.about{
- background:linear-gradient(120deg,#171717,#080808);
- border-top:1px solid #514126;
- border-bottom:1px solid #514126;
+html { scroll-behavior:smooth; }
+
+body {
+  margin:0;
+  background:var(--black);
+  color:white;
+  font-family:Arial,Helvetica,sans-serif;
 }
 
-/* PREMIUM BOOKING SECTION */
-#booking{
- width:100%;
- max-width:100%;
- padding:90px 5%;
-}
-#booking .booking-wrap{
- width:100%;
- max-width:900px;
- margin:0 auto;
- padding:45px;
- background:linear-gradient(145deg,#191919,#090909);
- border:1px solid #b38b42;
- border-radius:14px;
- box-shadow:0 18px 55px rgba(0,0,0,.5);
-}
-#booking .booking-head{
- text-align:center;margin-bottom:40px;
-}
-#booking .booking-head small{
- color:var(--gold);letter-spacing:4px;
-}
-#booking .booking-head h2{
- font-size:34px;margin:15px 0;
-}
-#booking .booking-head p{
- color:#aaa;line-height:1.7;
-}
-#booking .form-grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:27px 30px;
-}
-#booking .field{width:100%}
-#booking .field.full{grid-column:1/-1}
-#booking .field label{
- display:block;color:var(--gold);
- font-size:13px;letter-spacing:1.5px;
- margin-bottom:12px;font-weight:bold;
-}
-#booking .field input{
- width:100%;min-height:60px;
- padding:17px;background:#090909;
- color:white;border:1px solid #756039;
- border-radius:6px;font-size:16px;
-}
-#booking .field input:focus{
- outline:none;border-color:var(--gold);
- box-shadow:0 0 8px rgba(214,177,92,.2);
-}
-#booking .submit-booking{
- width:100%;min-height:65px;
- margin-top:38px;
- background:linear-gradient(90deg,#a77c2d,#f0d38b);
- color:#080808;border:0;border-radius:6px;
- font-size:15px;font-weight:900;
- letter-spacing:2px;cursor:pointer;
-}
-#booking .secure-note{
- text-align:center;color:#888;
- font-size:12px;margin-top:22px;
+header {
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:rgba(5,5,5,.97);
+  padding:18px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid #755a25;
 }
 
-.contact-card{
- text-align:center;background:var(--panel);
- border:1px solid #514126;
- padding:35px;border-radius:8px;
-}
-footer{
- text-align:center;padding:40px 15px;
- border-top:1px solid #755a25;
- color:#999;font-size:12px;
-}
-.float{
- position:fixed;right:18px;bottom:20px;
- z-index:30;background:#16834a;
- color:white;padding:15px 20px;
- border-radius:30px;text-decoration:none;
- font-weight:bold;
+.logo {
+  color:var(--gold);
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:3px;
 }
 
-@media(max-width:700px){
- header{flex-direction:column;gap:17px}
- nav{justify-content:center;gap:13px}
- .hero{min-height:530px;padding:55px 7%}
- section{padding:60px 5%}
- .heading h2{font-size:27px}
- #booking{padding:55px 16px}
- #booking .booking-wrap{padding:27px 19px}
- #booking .booking-head h2{font-size:27px}
- #booking .form-grid{grid-template-columns:1fr;gap:23px}
- #booking .field.full{grid-column:auto}
- #booking .field input{min-height:58px}
+.logo small {
+  display:block;
+  color:#ddd;
+  font-size:9px;
+  letter-spacing:4px;
+  margin-top:5px;
+}
+
+nav {
+  display:flex;
+  gap:22px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:#ddd;
+  text-decoration:none;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+nav a:hover { color:var(--gold); }
+
+.hero {
+  min-height:650px;
+  display:flex;
+  align-items:center;
+  padding:70px 7%;
+  background:
+  linear-gradient(90deg,#050505 0%,rgba(0,0,0,.85) 40%,rgba(0,0,0,.15) 100%),
+  url('https://images.unsplash.com/photo-1520031441872-265e4ff70366?auto=format&fit=crop&w=2000&q=90')
+  center/cover no-repeat;
+}
+
+.hero-content { max-width:620px; }
+
+.eyebrow {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+}
+
+.hero h1 {
+  font-size:clamp(40px,6vw,70px);
+  line-height:1.08;
+  margin:22px 0;
+}
+
+.gold { color:var(--gold); }
+
+.hero p {
+  color:#ddd;
+  line-height:1.9;
+  font-size:16px;
+  max-width:530px;
+}
+
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#080808;
+  padding:16px 25px;
+  margin:12px 8px 0 0;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  border-radius:4px;
+}
+
+.outline {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold);
+}
+
+section {
+  width:100%;
+  max-width:1300px;
+  margin:auto;
+  padding:85px 6%;
+}
+
+.heading {
+  text-align:center;
+  margin-bottom:45px;
+}
+
+.heading small {
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+}
+
+.heading h2 {
+  font-size:34px;
+  margin:15px 0;
+}
+
+.heading p {
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:var(--panel);
+  border:1px solid #514126;
+  padding:30px;
+  border-radius:8px;
+}
+
+.card h3 {
+  color:var(--gold);
+  font-size:19px;
+}
+
+.card p {
+  color:#bbb;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.price {
+  text-align:center;
+  font-size:34px;
+  font-weight:bold;
+  color:var(--gold);
+}
+
+.price-card { text-align:center; }
+
+.about {
+  background:linear-gradient(120deg,#171717,#080808);
+  border-top:1px solid #514126;
+  border-bottom:1px solid #514126;
+}
+
+/* BOOKING SECTION */
+
+#booking {
+  width:100%;
+  max-width:100%;
+  padding:90px 5%;
+}
+
+#booking .booking-wrap {
+  width:100%;
+  max-width:900px;
+  margin:0 auto;
+  padding:45px;
+  background:linear-gradient(145deg,#191919,#090909);
+  border:1px solid #b38b42;
+  border-radius:14px;
+  box-shadow:0 18px 55px rgba(0,0,0,.5);
+}
+
+#booking .booking-head {
+  text-align:center;
+  margin-bottom:40px;
+}
+
+#booking .booking-head small {
+  color:var(--gold);
+  letter-spacing:4px;
+}
+
+#booking .booking-head h2 {
+  font-size:34px;
+  margin:15px 0;
+}
+
+#booking .booking-head p {
+  color:#aaa;
+  line-height:1.7;
+}
+
+#booking .form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:27px 30px;
+}
+
+#booking .field { width:100%; }
+
+#booking .field.full { grid-column:1/-1; }
+
+#booking .field label {
+  display:block;
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:1.5px;
+  margin-bottom:12px;
+  font-weight:bold;
+}
+
+#booking .field input {
+  width:100%;
+  min-height:60px;
+  padding:17px;
+  background:#090909;
+  color:white;
+  border:1px solid #756039;
+  border-radius:6px;
+  font-size:16px;
+}
+
+#booking .field input:focus {
+  outline:none;
+  border-color:var(--gold);
+  box-shadow:0 0 8px rgba(214,177,92,.2);
+}
+
+#booking .submit-booking {
+  width:100%;
+  min-height:65px;
+  margin-top:38px;
+  background:linear-gradient(90deg,#a77c2d,#f0d38b);
+  color:#080808;
+  border:0;
+  border-radius:6px;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:2px;
+  cursor:pointer;
+}
+
+#booking .submit-booking:disabled {
+  opacity:.65;
+  cursor:wait;
+}
+
+#booking .secure-note {
+  text-align:center;
+  color:#aaa;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:22px;
+}
+
+.contact-card {
+  text-align:center;
+  background:var(--panel);
+  border:1px solid #514126;
+  padding:35px;
+  border-radius:8px;
+}
+
+footer {
+  text-align:center;
+  padding:40px 15px;
+  border-top:1px solid #755a25;
+  color:#999;
+  font-size:12px;
+}
+
+.float {
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  z-index:30;
+  background:#16834a;
+  color:white;
+  padding:15px 20px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+@media(max-width:700px) {
+  header {
+    flex-direction:column;
+    gap:17px;
+  }
+
+  nav {
+    justify-content:center;
+    gap:13px;
+  }
+
+  .hero {
+    min-height:530px;
+    padding:55px 7%;
+  }
+
+  section { padding:60px 5%; }
+
+  .heading h2 { font-size:27px; }
+
+  #booking { padding:55px 16px; }
+
+  #booking .booking-wrap {
+    padding:27px 19px;
+  }
+
+  #booking .booking-head h2 { font-size:27px; }
+
+  #booking .form-grid {
+    grid-template-columns:1fr;
+    gap:23px;
+  }
+
+  #booking .field.full { grid-column:auto; }
+
+  #booking .field input { min-height:58px; }
 }
 </style>
 </head>
@@ -212,192 +363,209 @@ footer{
 <body>
 
 <header>
- <div class="logo">
-  EASY DRIVE
-  <small>PREMIUM DRIVER SERVICE</small>
- </div>
- <nav>
-  <a href="#home">HOME</a>
-  <a href="#services">SERVICES</a>
-  <a href="#about">ABOUT</a>
-  <a href="#pricing">PRICING</a>
-  <a href="#booking">BOOK NOW</a>
- </nav>
+  <div class="logo">
+    EASY DRIVE
+    <small>PREMIUM DRIVER SERVICE</small>
+  </div>
+
+  <nav>
+    <a href="#home">HOME</a>
+    <a href="#services">SERVICES</a>
+    <a href="#about">ABOUT</a>
+    <a href="#pricing">PRICING</a>
+    <a href="#booking">BOOK NOW</a>
+  </nav>
 </header>
 
 <div class="hero" id="home">
- <div class="hero-content">
-  <div class="eyebrow">LUXURY • SAFETY • PROFESSIONALISM</div>
-  <h1>YOUR JOURNEY.<br>
-   <span class="gold">OUR RESPONSIBILITY.</span>
-  </h1>
-  <p>
-   Premium professional driver services in Sri Lanka.
-   Enjoy your journey while our drivers take care of the road.
-  </p>
-  <a class="btn" href="#booking">BOOK A DRIVER</a>
-  <a class="btn outline" href="tel:+94701731020">CALL NOW</a>
- </div>
+  <div class="hero-content">
+    <div class="eyebrow">LUXURY • SAFETY • PROFESSIONALISM</div>
+
+    <h1>
+      YOUR JOURNEY.<br>
+      <span class="gold">OUR RESPONSIBILITY.</span>
+    </h1>
+
+    <p>
+      Premium professional driver services in Sri Lanka.
+      Enjoy your journey while our drivers take care of the road.
+    </p>
+
+    <a class="btn" href="#booking">BOOK A DRIVER</a>
+    <a class="btn outline" href="tel:+94701731020">CALL NOW</a>
+  </div>
 </div>
 
 <section id="services">
- <div class="heading">
-  <small>WHAT WE OFFER</small>
-  <h2>OUR PREMIUM SERVICES</h2>
-  <p>Professional driving solutions for every journey.</p>
- </div>
- <div class="grid">
-  <div class="card">
-   <h3>Personal Driver</h3>
-   <p>Professional drivers for daily and personal journeys.</p>
+  <div class="heading">
+    <small>WHAT WE OFFER</small>
+    <h2>OUR PREMIUM SERVICES</h2>
+    <p>Professional driving solutions for every journey.</p>
   </div>
-  <div class="card">
-   <h3>Drink Drive Service</h3>
-   <p>A professional driver to drive your own vehicle safely.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Personal Driver</h3>
+      <p>Professional drivers for daily and personal journeys.</p>
+    </div>
+
+    <div class="card">
+      <h3>Drink Drive Service</h3>
+      <p>A professional driver to drive your own vehicle safely.</p>
+    </div>
+
+    <div class="card">
+      <h3>Airport Transfers</h3>
+      <p>Convenient driver arrangements for airport journeys.</p>
+    </div>
+
+    <div class="card">
+      <h3>Long Distance Trips</h3>
+      <p>Reliable drivers for longer journeys and special occasions.</p>
+    </div>
   </div>
-  <div class="card">
-   <h3>Airport Transfers</h3>
-   <p>Convenient driver arrangements for airport journeys.</p>
-  </div>
-  <div class="card">
-   <h3>Long Distance Trips</h3>
-   <p>Reliable drivers for longer journeys and special occasions.</p>
-  </div>
- </div>
 </section>
 
 <div class="about" id="about">
- <section>
-  <div class="heading">
-   <small>ABOUT EASY DRIVE</small>
-   <h2>DRIVE WITH CONFIDENCE</h2>
-  </div>
-  <div class="card">
-   <p>
-    EASY DRIVE is committed to providing professional,
-    dependable and convenient driver services.
-    Customer satisfaction and reliable service are our priorities.
-   </p>
-  </div>
- </section>
+  <section>
+    <div class="heading">
+      <small>ABOUT EASY DRIVE</small>
+      <h2>DRIVE WITH CONFIDENCE</h2>
+    </div>
+
+    <div class="card">
+      <p>
+        EASY DRIVE is committed to providing professional,
+        dependable and convenient driver services.
+        Customer satisfaction and reliable service are our priorities.
+      </p>
+    </div>
+  </section>
 </div>
 
 <section id="pricing">
- <div class="heading">
-  <small>OUR RATES</small>
-  <h2>TRANSPARENT PRICING</h2>
- </div>
- <div class="grid">
-  <div class="card price-card">
-   <h3>STANDARD</h3>
-   <div class="price">Rs. 2,500</div>
-   <p>First 20 KM</p>
+  <div class="heading">
+    <small>OUR RATES</small>
+    <h2>TRANSPARENT PRICING</h2>
   </div>
-  <div class="card price-card">
-   <h3>NIGHT CHARGE</h3>
-   <div class="price">Rs. 500</div>
-   <p>Additional night charge</p>
+
+  <div class="grid">
+    <div class="card price-card">
+      <h3>STANDARD</h3>
+      <div class="price">Rs. 2,500</div>
+      <p>First 20 KM</p>
+    </div>
+
+    <div class="card price-card">
+      <h3>NIGHT CHARGE</h3>
+      <div class="price">Rs. 500</div>
+      <p>Additional night charge</p>
+    </div>
+
+    <div class="card price-card">
+      <h3>WAITING</h3>
+      <div class="price">FREE</div>
+      <p>First 30 minutes</p>
+    </div>
   </div>
-  <div class="card price-card">
-   <h3>WAITING</h3>
-   <div class="price">FREE</div>
-   <p>First 30 minutes</p>
-  </div>
- </div>
- <p style="text-align:center;color:#999;font-size:12px;margin-top:25px">
-  Additional charges may apply depending on the journey.
- </p>
+
+  <p style="text-align:center;color:#999;font-size:12px;margin-top:25px">
+    Additional charges may apply depending on the journey.
+  </p>
 </section>
 
 <section id="booking">
- <div class="booking-wrap">
-  <div class="booking-head">
-   <small>RESERVE YOUR JOURNEY</small>
-   <h2>BOOK A <span class="gold">DRIVER</span></h2>
-   <p>
-    Complete your details to request a professional driver.
-    Our team will contact you for confirmation.
-   </p>
+  <div class="booking-wrap">
+
+    <div class="booking-head">
+      <small>RESERVE YOUR JOURNEY</small>
+      <h2>BOOK A <span class="gold">DRIVER</span></h2>
+      <p>
+        Complete your details to request a professional driver.
+        Our team will contact you for confirmation.
+      </p>
+    </div>
+
+    <form id="bookingForm">
+      <div class="form-grid">
+
+        <div class="field">
+          <label for="name">FULL NAME</label>
+          <input id="name" type="text"
+            placeholder="Enter your full name" required>
+        </div>
+
+        <div class="field">
+          <label for="phone">PHONE NUMBER</label>
+          <input id="phone" type="tel"
+            placeholder="07XXXXXXXX" required>
+        </div>
+
+        <div class="field full">
+          <label for="pickup">PICKUP LOCATION</label>
+          <input id="pickup" type="text"
+            placeholder="Where should we pick you up?" required>
+        </div>
+
+        <div class="field full">
+          <label for="destination">DESTINATION</label>
+          <input id="destination" type="text"
+            placeholder="Where are you going?" required>
+        </div>
+
+        <div class="field">
+          <label for="date">BOOKING DATE</label>
+          <input id="date" type="date" required>
+        </div>
+
+        <div class="field">
+          <label for="time">BOOKING TIME</label>
+          <input id="time" type="time" required>
+        </div>
+
+      </div>
+
+      <button class="submit-booking" type="submit">
+        SUBMIT BOOKING →
+      </button>
+
+      <p class="secure-note" role="status" aria-live="polite">
+        EASY DRIVE • PREMIUM DRIVER SERVICE
+      </p>
+    </form>
   </div>
-
-  <form id="bookingForm">
-   <div class="form-grid">
-
-    <div class="field">
-     <label>FULL NAME</label>
-     <input id="name" type="text"
-      placeholder="Enter your full name" required>
-    </div>
-
-    <div class="field">
-     <label>PHONE NUMBER</label>
-     <input id="phone" type="tel"
-      placeholder="07XXXXXXXX" required>
-    </div>
-
-    <div class="field full">
-     <label>PICKUP LOCATION</label>
-     <input id="pickup" type="text"
-      placeholder="Where should we pick you up?" required>
-    </div>
-
-    <div class="field full">
-     <label>DESTINATION</label>
-     <input id="destination" type="text"
-      placeholder="Where are you going?" required>
-    </div>
-
-    <div class="field">
-     <label>BOOKING DATE</label>
-     <input id="date" type="date" required>
-    </div>
-
-    <div class="field">
-     <label>BOOKING TIME</label>
-     <input id="time" type="time" required>
-    </div>
-
-   </div>
-
-   <button class="submit-booking" type="submit">
-    SUBMIT BOOKING →
-   </button>
-
-   <p class="secure-note">
-    EASY DRIVE • PREMIUM DRIVER SERVICE
-   </p>
-  </form>
- </div>
 </section>
 
 <section>
- <div class="heading">
-  <small>GET IN TOUCH</small>
-  <h2>CONTACT EASY DRIVE</h2>
-  <p>Call or WhatsApp us for booking inquiries.</p>
- </div>
- <div class="contact-card">
-  <a class="btn" href="tel:+94701731020">CALL NOW</a>
-  <a class="btn" href="https://wa.me/94701731020">WHATSAPP</a>
- </div>
+  <div class="heading">
+    <small>GET IN TOUCH</small>
+    <h2>CONTACT EASY DRIVE</h2>
+    <p>Call or WhatsApp us for booking inquiries.</p>
+  </div>
+
+  <div class="contact-card">
+    <a class="btn" href="tel:+94701731020">CALL NOW</a>
+    <a class="btn" href="https://wa.me/94701731020">WHATSAPP</a>
+  </div>
 </section>
 
 <footer>
- <div class="logo">EASY DRIVE</div>
- <p>PREMIUM DRIVER SERVICE</p>
- <p>© 2026 EASY DRIVE. All Rights Reserved.</p>
+  <div class="logo">EASY DRIVE</div>
+  <p>PREMIUM DRIVER SERVICE</p>
+  <p>© 2026 EASY DRIVE. All Rights Reserved.</p>
 </footer>
 
 <a class="float" href="https://wa.me/94701731020">WhatsApp</a>
 
-<script>
-
+<!-- SUPABASE LIBRARY -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!-- EASY DRIVE BOOKING CONNECTION -->
 <script>
-const SUPABASE_URL = "https://eryxoneewriyccpgbisk.supabase.co";
+const SUPABASE_URL =
+  "https://eryxoneewriyccpgbisk.supabase.co";
 
-// Paste your new Publishable Key here
+// Replace this placeholder with your sb_publishable_ key.
 const SUPABASE_KEY = "sb_publishable_ugUOkchiVY6xZXinnOI2gA_MB5zUbbJ";
 
 const db = window.supabase.createClient(
@@ -409,11 +577,12 @@ const form = document.getElementById("bookingForm");
 const button = form.querySelector("button");
 const note = document.querySelector(".secure-note");
 
-form.addEventListener("submit", async function(e) {
-  e.preventDefault();
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
   button.disabled = true;
   button.textContent = "SUBMITTING...";
+  note.textContent = "Please wait. Sending your booking...";
 
   const booking = {
     customer_name: document.getElementById("name").value.trim(),
@@ -430,21 +599,26 @@ form.addEventListener("submit", async function(e) {
       .from("Bookings")
       .insert([booking]);
 
-    if (error) throw error;
+    if (error) {
+      throw error;
+    }
 
-    note.textContent = "Booking submitted successfully!";
+    note.textContent =
+      "Booking submitted successfully! EASY DRIVE will contact you.";
+
     button.textContent = "BOOKING SUCCESSFUL";
     form.reset();
 
   } catch (error) {
-    console.error("Booking error:", error);
-    note.textContent = "Booking failed: " + error.message;
+    console.error("EASY DRIVE booking error:", error);
+
+    note.textContent =
+      "Booking failed: " + (error.message || "Please try again.");
+
     button.textContent = "TRY AGAIN";
     button.disabled = false;
   }
 });
-</script>
-
 </script>
 
 </body>
