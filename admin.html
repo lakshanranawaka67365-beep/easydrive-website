@@ -4,115 +4,149 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EASY DRIVE ADMIN</title>
+<title>EASY DRIVE - Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;
-  padding:20px;
-  background:#080808;
-  color:white;
-  font-family:Arial,sans-serif;
-}
-h1{text-align:center;color:#d9b75b}
-.card{
-  max-width:500px;
-  margin:25px auto;
-  padding:22px;
-  background:#171717;
-  border:1px solid #b99745;
-  border-radius:12px;
-}
-input{
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  background:#252525;
-  color:white;
-  border:1px solid #777;
-  border-radius:6px;
-  font-size:16px;
-}
-button{
-  width:100%;
-  padding:15px;
-  margin-top:15px;
-  background:#c9a64b;
-  color:black;
-  font-weight:bold;
-  border:0;
-  border-radius:7px;
-  font-size:16px;
-}
-.note{color:#bbb;font-size:13px}
+body{margin:0;background:#101010;color:#fff;font-family:Arial;padding:20px}
+h1{color:#d4af37}
+.box{background:#202020;padding:18px;margin:15px 0;border-radius:12px}
+input,button{padding:12px;margin:6px 0;width:100%;box-sizing:border-box;border-radius:6px;border:0}
+button{background:#d4af37;color:#000;font-weight:bold;cursor:pointer}
+.booking{border:1px solid #555;padding:15px;margin:12px 0;border-radius:8px}
+.confirm{background:#16834a;color:white}
+.reject{background:#b52b2b;color:white}
+.whatsapp{background:#16834a;color:white}
+.small{color:#bbb;font-size:13px}
 </style>
 </head>
 <body>
 
 <h1>EASY DRIVE</h1>
+<h3>ADMIN DASHBOARD</h3>
 
-<div class="card">
-<h2>ADMIN BOOKING CONFIRMATION</h2>
+<div class="box" id="loginBox">
+<h3>Admin Login</h3>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
 
-<input id="name" placeholder="Customer Name">
-<input id="phone" placeholder="Customer WhatsApp Number">
-<input id="pickup" placeholder="Pickup Location">
-<input id="destination" placeholder="Destination">
-<input id="date" type="date">
-<input id="time" type="time">
-
-<button onclick="confirmBooking()">
-CONFIRM BOOKING & SEND WHATSAPP
-</button>
-
-<p class="note">
-Check booking details before sending.
-</p>
+<div id="dashboard" style="display:none">
+<div class="box">
+<h3>Bookings</h3>
+<button onclick="loadBookings()">REFRESH BOOKINGS</button>
+<button onclick="logout()">LOGOUT</button>
+<p id="message"></p>
+<div id="bookings"></div>
+</div>
 </div>
 
 <script>
-function confirmBooking(){
+const SUPABASE_URL = "https://zbsbyijcdpnmqsgpgalh.supabase.co";
+const SUPABASE_KEY = "sb_publishable_F3tGakG5FwfMAumWaTbOXg_D7C6ARXp";
 
-const name=document.getElementById("name").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const pickup=document.getElementById("pickup").value.trim();
-const destination=document.getElementById("destination").value.trim();
-const date=document.getElementById("date").value;
-const time=document.getElementById("time").value;
-
-if(!name || !phone || !pickup || !destination || !date || !time){
-alert("Please fill all booking details.");
-return;
-}
-
-let number=phone.replace(/[\s+\-()]/g,"");
-
-if(number.startsWith("0")){
-number="94"+number.substring(1);
-}
-
-if(!/^94\d{9}$/.test(number)){
-alert("Please enter a valid Sri Lankan WhatsApp number.");
-return;
-}
-
-let msg=
-"🚘 EASY DRIVE - BOOKING CONFIRMED\n\n"+
-"Dear "+name+",\n\n"+
-"Your EASY DRIVE booking has been CONFIRMED!\n\n"+
-"Pickup: "+pickup+"\n"+
-"Destination: "+destination+"\n"+
-"Date: "+date+"\n"+
-"Time: "+time+"\n\n"+
-"Thank you for choosing EASY DRIVE!\n\n"+
-"Your Journey, Our Responsibility.";
-
-window.open(
-"https://wa.me/"+number+"?text="+encodeURIComponent(msg),
-"_blank"
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
+
+async function login(){
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email,password
+ });
+
+ if(error){
+  document.getElementById("loginMessage").innerText=error.message;
+  return;
+ }
+
+ document.getElementById("loginBox").style.display="none";
+ document.getElementById("dashboard").style.display="block";
+ loadBookings();
+}
+
+async function loadBookings(){
+ const area=document.getElementById("bookings");
+ area.innerHTML="Loading...";
+
+ const {data,error}=await db
+  .from("Bookings")
+  .select("*")
+  .order("id",{ascending:false});
+
+ if(error){
+  area.innerText="Error: "+error.message;
+  return;
+ }
+
+ if(!data || data.length===0){
+  area.innerText="No bookings found.";
+  return;
+ }
+
+ area.innerHTML="";
+
+ data.forEach(b=>{
+  const div=document.createElement("div");
+  div.className="booking";
+
+  const phone=String(b.customer_phone||"").replace(/\D/g,"");
+  const waPhone=phone.startsWith("0") ? "94"+phone.slice(1) : phone;
+
+  div.innerHTML=`
+   <h3>Booking #${b.id}</h3>
+   <p><b>Customer:</b> ${safe(b.customer_name)}</p>
+   <p><b>Phone:</b> ${safe(b.customer_phone)}</p>
+   <p><b>Pickup:</b> ${safe(b.pickup_location)}</p>
+   <p><b>Destination:</b> ${safe(b.destination)}</p>
+   <p><b>Date:</b> ${safe(b.booking_date)}</p>
+   <p><b>Time:</b> ${safe(b.booking_time)}</p>
+   <p><b>Status:</b> ${safe(b.Status)}</p>
+   <button class="confirm" onclick="updateStatus(${b.id},'Confirmed')">CONFIRM</button>
+   <button class="reject" onclick="updateStatus(${b.id},'Rejected')">REJECT</button>
+   <button class="whatsapp" onclick="openWhatsApp('${waPhone}')">WHATSAPP CUSTOMER</button>
+  `;
+  area.appendChild(div);
+ });
+}
+
+function safe(value){
+ const el=document.createElement("span");
+ el.textContent=value??"";
+ return el.innerHTML;
+}
+
+async function updateStatus(id,status){
+ const {error}=await db
+  .from("Bookings")
+  .update({Status:status})
+  .eq("id",id);
+
+ if(error){
+  alert("Update failed: "+error.message);
+  return;
+ }
+
+ alert("Booking "+status);
+ loadBookings();
+}
+
+function openWhatsApp(phone){
+ if(!phone){
+  alert("Customer phone number is missing.");
+  return;
+ }
+ window.open("https://wa.me/"+phone,"_blank");
+}
+
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
 }
 </script>
-
 </body>
 </html>
