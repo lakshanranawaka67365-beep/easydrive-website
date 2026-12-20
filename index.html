@@ -116,17 +116,32 @@ nav a{margin:6px;font-size:12px}
 </form>
 </section>
 <script>
-function sendBooking(e){
-e.preventDefault();
-let msg="EASY DRIVE BOOKING\n";
-msg+="Name: "+name.value+"\n";
-msg+="Phone: "+phone.value+"\n";
-msg+="Pickup: "+pickup.value+"\n";
-msg+="Destination: "+destination.value+"\n";
-msg+="Date: "+date.value+"\n";
-msg+="Time: "+time.value;
-window.open("https://wa.me/94701731020?text="+encodeURIComponent(msg));
+
+function sendBooking(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const pickup = document.getElementById("pickup").value;
+  const destination = document.getElementById("destination").value;
+  const date = document.getElementById("date").value;
+  const time = document.getElementById("time").value;
+
+  let msg = "EASY DRIVE BOOKING\n";
+  msg += "Name: " + name + "\n";
+  msg += "Phone: " + phone + "\n";
+  msg += "Pickup: " + pickup + "\n";
+  msg += "Destination: " + destination + "\n";
+  msg += "Date: " + date + "\n";
+  msg += "Time: " + time;
+
+  window.open(
+    "https://wa.me/94701731020?text=" +
+    encodeURIComponent(msg),
+    "_blank"
+  );
 }
+
 </script>
 
 </body>
