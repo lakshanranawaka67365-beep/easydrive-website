@@ -116,9 +116,20 @@ nav a{margin:6px;font-size:12px}
 <button type="submit">SUBMIT BOOKING</button>
 </form>
 </section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+const SUPABASE_URL =
+"https://zbsbyijcdpnmqsgpgalh.supabase.co";
 
-function sendBooking(e) {
+const SUPABASE_KEY = "sb_publishable_F3tGakG5FwfMAumWaTbOXg_D7C6ARXp";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+
+async function sendBooking(e) {
   e.preventDefault();
 
   const name = document.getElementById("name").value;
@@ -127,7 +138,24 @@ function sendBooking(e) {
   const destination = document.getElementById("destination").value;
   const date = document.getElementById("date").value;
   const time = document.getElementById("time").value;
+const { data, error } = await supabaseClient
+  .from("Bookings")
+  .insert([{
+    customer_name: name,
+    customer_phone: phone,
+    pickup_location: pickup,
+    destination: destination,
+    booking_date: date,
+    booking_time: time,
+    Status: "Pending"
+  }]);
 
+if (error) {
+  alert("Booking save failed: " + error.message);
+  return;
+}
+
+alert("Booking saved successfully!");
   let msg = "EASY DRIVE BOOKING\n";
   msg += "Name: " + name + "\n";
   msg += "Phone: " + phone + "\n";
