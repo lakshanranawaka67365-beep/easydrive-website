@@ -4,224 +4,237 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EASY DRIVE - Admin Dashboard</title>
+<title>EASY DRIVE | Admin Dashboard</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-body{margin:0;background:#101010;color:#fff;font-family:Arial;padding:20px}
-h1{color:#d4af37}
-.box{background:#202020;padding:18px;margin:15px 0;border-radius:12px}
-input,button{padding:12px;margin:6px 0;width:100%;box-sizing:border-box;border-radius:6px;border:0}
-button{background:#d4af37;color:#000;font-weight:bold;cursor:pointer}
-.booking{border:1px solid #555;padding:15px;margin:12px 0;border-radius:8px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ padding:20px;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+h1{color:#d4af37;text-align:center}
+h3{text-align:center}
+.box{
+ max-width:650px;
+ margin:20px auto;
+ padding:20px;
+ background:#202020;
+ border:1px solid #444;
+ border-radius:12px;
+}
+input,button{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:7px;
+ font-size:15px;
+}
+button{
+ background:#d4af37;
+ color:#111;
+ font-weight:bold;
+ cursor:pointer;
+}
 .confirm{background:#16834a;color:white}
 .reject{background:#b52b2b;color:white}
 .whatsapp{background:#16834a;color:white}
-.small{color:#bbb;font-size:13px}
+.booking{
+ background:#292929;
+ border:1px solid #555;
+ border-radius:9px;
+ padding:15px;
+ margin:15px 0;
+ overflow-wrap:anywhere;
+}
+.status{color:#e5c45b;font-weight:bold}
+#dashboard{display:none}
+#loginMessage,#message{color:#f2c94c}
 </style>
 </head>
+
 <body>
 
 <h1>EASY DRIVE</h1>
 <h3>ADMIN DASHBOARD</h3>
 
 <div class="box" id="loginBox">
-<h3>Admin Login</h3>
+<h3>ADMIN LOGIN</h3>
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Password">
-<button onclick="login()">LOGIN</button>
+<button type="button" onclick="login()">LOGIN</button>
 <p id="loginMessage"></p>
 </div>
 
-<div id="dashboard" style="display:none">
+<div id="dashboard">
 <div class="box">
-<h3>Bookings</h3>
+<h3>BOOKING MANAGEMENT</h3>
 <button onclick="loadBookings()">REFRESH BOOKINGS</button>
 <button onclick="logout()">LOGOUT</button>
 <p id="message"></p>
-<div id="bookings"></div>
+<div id="bookings">Loading...</div>
 </div>
 </div>
 
 <script>
+const SUPABASE_URL =
+"https://zbsbyijcdpnmqsgpgalh.supabase.co";
 
-async function login() {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  const message = document.getElementById("loginMessage");
-  message.textContent = "Logging in...";
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email: email,
-    password: password
-  });
-
-  if (error) {
-    message.textContent = error.message;
-    return;
-  }
-
-  document.getElementById("loginBox").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-
-  loadBookings();
-}
-
-const SUPABASE_URL = "https://zbsbyijcdpnmqsgpgalh.supabase.co";
-const SUPABASE_KEY = "sb_publishable_F3tGakG5FwfMAumWaTbOXg_D7C6ARXp";
+const SUPABASE_KEY =
+"sb_publishable_F3tGakG5FwfMAumWaTbOXg_D7C6ARXp";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
-async function updateStatus(id, status) {
-  const { data, error } = await db
-    .from("Bookings")
-    .select("*")
-    .eq("id", id)
-    .single();
+async function login(){
 
-  if (error) {
-    alert("Booking error: " + error.message);
-    return;
-  }
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ const msg = document.getElementById("loginMessage");
 
-  const { error: updateError } = await db
-    .from("Bookings")
-    .update({ Status: status })
-    .eq("id", id);
+ if(!email || !password){
+  msg.textContent = "Enter email and password.";
+  return;
+ }
 
-  if (updateError) {
-    alert("Update failed: " + updateError.message);
-    return;
-  }
-
-  let phone = String(data.customer_phone || "").replace(/\D/g, "");
-
-  if (phone.startsWith("0")) {
-    phone = "94" + phone.substring(1);
-  }
-
-  const message = status === "Confirmed"
-    ? `Dear ${data.customer_name}, your EASY DRIVE booking is CONFIRMED. Thank you!`
-    : `Dear ${data.customer_name}, your EASY DRIVE booking is REJECTED. Please contact us.`;
-
-  if (!phone) {
-    alert("Booking updated, but customer phone is missing.");
-    loadBookings();
-    return;
-  }
-
-  const whatsappURL =
-    "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-
-  window.open(whatsappURL, "_blank");
-
-  loadBookings();
-}
+ msg.textContent = "Logging in...";
 
  const {data,error} = await db.auth.signInWithPassword({
-  email,password
+  email:email,
+  password:password
  });
 
  if(error){
-  document.getElementById("loginMessage").innerText=error.message;
+  msg.textContent = error.message;
   return;
  }
 
  document.getElementById("loginBox").style.display="none";
  document.getElementById("dashboard").style.display="block";
- loadBookings();
+
+ await loadBookings();
 }
 
 async function loadBookings(){
- const area=document.getElementById("bookings");
- area.innerHTML="Loading...";
 
- const {data,error}=await db
+ const area = document.getElementById("bookings");
+ area.textContent = "Loading bookings...";
+
+ const {data,error} = await db
   .from("Bookings")
   .select("*")
   .order("id",{ascending:false});
 
  if(error){
-  area.innerText="Error: "+error.message;
+  area.textContent = "Error: " + error.message;
   return;
  }
 
  if(!data || data.length===0){
-  area.innerText="No bookings found.";
+  area.textContent = "No bookings found.";
   return;
  }
 
  area.innerHTML="";
 
  data.forEach(b=>{
+
   const div=document.createElement("div");
   div.className="booking";
 
-  const phone=String(b.customer_phone||"").replace(/\D/g,"");
-  const waPhone=phone.startsWith("0") ? "94"+phone.slice(1) : phone;
+  const fields=[
+   ["Booking ID",b.id],
+   ["Customer",b.customer_name],
+   ["Phone",b.customer_phone],
+   ["Pickup",b.pickup_location],
+   ["Destination",b.destination],
+   ["Date",b.booking_date],
+   ["Time",b.booking_time],
+   ["Status",b.Status]
+  ];
 
-  div.innerHTML=`
-   <h3>Booking #${b.id}</h3>
-   <p><b>Customer:</b> ${safe(b.customer_name)}</p>
-   <p><b>Phone:</b> ${safe(b.customer_phone)}</p>
-   <p><b>Pickup:</b> ${safe(b.pickup_location)}</p>
-   <p><b>Destination:</b> ${safe(b.destination)}</p>
-   <p><b>Date:</b> ${safe(b.booking_date)}</p>
-   <p><b>Time:</b> ${safe(b.booking_time)}</p>
-   <p><b>Status:</b> ${safe(b.Status)}</p>
-   <button class="confirm" onclick="updateStatus(${b.id},'Confirmed')">CONFIRM</button>
-<button class="reject" onclick="updateStatus(${b.id},'Rejected')">
-REJECT & SEND MESSAGE
-</button>  
- CUSTOMER</button>
-  `;
+  fields.forEach(([label,value])=>{
+   const p=document.createElement("p");
+   p.textContent=label+": "+(value ?? "");
+   if(label==="Status") p.className="status";
+   div.appendChild(p);
+  });
+
+  const confirmBtn=document.createElement("button");
+  confirmBtn.className="confirm";
+  confirmBtn.textContent="CONFIRM & SEND MESSAGE";
+  confirmBtn.onclick=()=>updateStatus(b,"Confirmed");
+
+  const rejectBtn=document.createElement("button");
+  rejectBtn.className="reject";
+  rejectBtn.textContent="REJECT & SEND MESSAGE";
+  rejectBtn.onclick=()=>updateStatus(b,"Rejected");
+
+  div.appendChild(confirmBtn);
+  div.appendChild(rejectBtn);
   area.appendChild(div);
  });
 }
 
-function safe(value){
- const el=document.createElement("span");
- el.textContent=value??"";
- return el.innerHTML;
-}
+async function updateStatus(b,status){
 
-async function updateStatus(id,status){
+ const messageBox=document.getElementById("message");
+ messageBox.textContent="Updating booking...";
+
  const {error}=await db
   .from("Bookings")
   .update({Status:status})
-  .eq("id",id);
+  .eq("id",b.id);
 
  if(error){
-  alert("Update failed: "+error.message);
+  messageBox.textContent="Update failed: "+error.message;
   return;
  }
 
- alert("Booking "+status);
- loadBookings();
-}
+ let phone=String(b.customer_phone || "").replace(/\D/g,"");
 
-function openWhatsApp(phone){
+ if(phone.startsWith("0")){
+  phone="94"+phone.substring(1);
+ }
+
  if(!phone){
-  alert("Customer phone number is missing.");
+  messageBox.textContent="Status updated. Customer phone missing.";
+  await loadBookings();
   return;
  }
- window.open("https://wa.me/"+phone,"_blank");
+
+ let message;
+
+ if(status==="Confirmed"){
+  message=
+   `Dear ${b.customer_name}, your EASY DRIVE booking from ${b.pickup_location} to ${b.destination} on ${b.booking_date} at ${b.booking_time} has been CONFIRMED. Thank you.`;
+ }else{
+  message=
+   `Dear ${b.customer_name}, your EASY DRIVE booking on ${b.booking_date} has been REJECTED. Please contact EASY DRIVE for assistance.`;
+ }
+
+ await loadBookings();
+
+ messageBox.textContent="Booking "+status+". Opening WhatsApp...";
+
+ const url="https://wa.me/"+phone+
+  "?text="+encodeURIComponent(message);
+
+ window.location.href=url;
 }
 
-
-const SUPABASE_URL = "https://zbsbyijcdpnmqsgpgalh.supabase.co";
-
-const SUPABASE_KEY = "ඔබගේ_PUBLISHABLE_KEY_එක";
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
+async function logout(){
+ await db.auth.signOut();
+ location.reload();
 }
+
 </script>
 </body>
 </html>
